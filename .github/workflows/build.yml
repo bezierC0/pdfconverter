@@ -30,14 +30,20 @@ jobs:
       - name: Build & Package (Windows)
         if: matrix.os == 'windows-latest'
         run: npm run dist -- --win zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build & Package (macOS)
         if: matrix.os == 'macos-latest'
         run: npm run dist -- --mac zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Build & Package (Linux)
         if: matrix.os == 'ubuntu-latest'
         run: npm run dist -- --linux zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
       - name: List output
         run: ls -R dist
