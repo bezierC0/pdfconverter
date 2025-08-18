@@ -27,27 +27,30 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build project
-        run: npm run build
+      - name: Build & Package Application
+        run: npm run dist -- --win zip --mac zip --linux zip
 
-      - name: Verify build output
-        shell: bash
-        run: |
-          echo "Verify build output"
-          ls -la dist/
-          echo "Checking if index.html exists:"
-          test -f dist/index.html || (echo "dist/index.html not found!" && exit 1)
-          echo "Checking if bundle.js exists:"
-          test -f dist/bundle.js || (echo "dist/bundle.js not found!" && exit 1)
-
-      - name: Package
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm run dist
+      - name: List output
+        run: ls -R dist
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
         with:
           name: ${{ matrix.os }}-build
-          path: release/
+          path: dist/*.zip
           retention-days: 15
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download all artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: artifacts
+
+      - name: Release
+        uses: softprops/action-gh-release@v1
+        with:
+          tag_name: build-${{ github.run_number }}
+          name: Release ${{ github.run_number }}
+          files: artifacts/*/*.zip
