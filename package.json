@@ -1,6 +1,6 @@
 {
   "name": "pdfconverter",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "description": "A desktop application to convert files to PDF.",
   "main": "main.js",
   "author": "bezierC0",
@@ -9,6 +9,47 @@
     "build": "webpack --mode production",
     "start": "npm run build && electron .",
     "dist": "electron-builder"
+  },
+  "build": {
+    "appId": "com.bezierc0.pdfconverter",
+    "productName": "PDF Converter",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!**/*.ts",
+      "!*.map",
+      "!package-lock.json"
+    ],
+    "linux": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icons/logo.png"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icons/logo.png"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "assets/icons/logo.png"
+    },
+    "artifactName": "${name}-${version}-${os}-${arch}.${ext}"
   },
   "dependencies": {
     "canvas": "^3.1.2",
