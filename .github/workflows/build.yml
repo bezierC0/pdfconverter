@@ -27,11 +27,21 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build & Package Application
-        run: npm run dist -- --win zip --mac zip --linux zip
+      - name: Build & Package (Windows)
+        if: matrix.os == 'windows-latest'
+        run: npm run dist -- --win zip
+
+      - name: Build & Package (macOS)
+        if: matrix.os == 'macos-latest'
+        run: npm run dist -- --mac zip
+
+      - name: Build & Package (Linux)
+        if: matrix.os == 'ubuntu-latest'
+        run: npm run dist -- --linux zip
 
       - name: List output
         run: ls -R dist
+        shell: bash
 
       - name: Upload build artifacts
         uses: actions/upload-artifact@v4
